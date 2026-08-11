@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CaseFile: The Blue Envelope</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}
+body{margin:0;background:#111;color:#fff}.phone{max-width:430px;height:100dvh;min-height:650px;margin:auto;position:relative;overflow:hidden;background:#f2f2f7;color:#111}
+.status{height:34px;background:#09090b;color:#fff;padding:8px 17px;font-size:12px;display:flex;justify-content:space-between}.screen{height:calc(100% - 34px);overflow:auto;padding-bottom:76px}
+.home{min-height:100%;background:linear-gradient(160deg,#1b1b22,#08080a);color:#fff}.hero{padding:28px 20px 12px}.hero h1{font-size:31px;margin:0}.hero p{color:#aaa;margin:5px 0}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 8px;padding:20px}.app{border:0;background:none;color:#fff;font-size:11px;cursor:pointer}.ico{width:58px;height:58px;border-radius:16px;background:#303037;display:grid;place-items:center;font-size:27px;margin:auto auto 7px}
+.case{margin:12px 18px;padding:17px;border-radius:18px;background:#222229}.case b{font-size:17px}.case p{color:#bbb;font-size:13px;line-height:1.4}
+.bottom{position:absolute;bottom:0;left:0;right:0;height:68px;background:rgba(20,20,23,.97);display:flex;justify-content:space-around;align-items:center}.bottom button{background:none;border:0;color:white;font-size:11px}
+.light{min-height:100%;background:#f2f2f7;color:#111}.bar{height:62px;background:#fff;border-bottom:1px solid #ddd;display:flex;align-items:center;padding:0 14px;gap:10px;position:sticky;top:0;z-index:2}.back{border:0;background:none;font-size:30px}.title{font-size:18px;font-weight:700}.row{background:#fff;padding:15px 18px;border-bottom:1px solid #ddd}.click{cursor:pointer}.muted{color:#777;font-size:13px;margin-top:4px}.detail{padding:18px}.bubble{background:#e5e5ea;border-radius:18px;padding:11px 14px;margin:9px 0;max-width:85%;line-height:1.35}.blue{background:#087ff5;color:#fff;margin-left:auto}.photo{height:190px;border-radius:18px;background:linear-gradient(135deg,#d7c3a5,#687b89);display:grid;place-items:center;font-size:55px}.btn{width:100%;border:0;border-radius:13px;background:#111;color:#fff;padding:14px;font-weight:700;font-size:15px;margin-top:10px}.select{width:100%;padding:13px;border-radius:12px;border:1px solid #bbb;font-size:16px;background:white}.result{font-weight:700}.good{color:#16803c}.bad{color:#b42318}
+</style></head><body><div class="phone">
+<div class="status"><span id="time">9:41</span><span>●●● ▰</span></div><main id="screen"></main>
+<nav class="bottom"><button onclick="home()">⌂<br>Home</button><button onclick="app('messages')">▣<br>Messages</button><button onclick="app('notes')">✎<br>Notes</button><button onclick="app('detective')">⌕<br>Case</button></nav>
+</div>
+<script>
+const S=document.getElementById("screen");
+const apps=[["messages","💬","Messages"],["photos","🖼️","Photos"],["notes","📝","Notes"],["calendar","📅","Calendar"],["contacts","👤","Contacts"],["mail","✉️","Mail"],["social","◎","Social"],["detective","🔎","Detective"]];
+const msgs=[
+["Maya","Are you still coming to the lake tonight?","8:12 PM"],
+["Noah","I saw her at 7:40. She said she was going home.","8:31 PM"],
+["Maya","That's weird. Her calendar says 9:00.","8:35 PM"],
+["Unknown","Don't tell anyone about the blue envelope.","9:02 PM"],
+["Noah","Wait. Who told you about the envelope?","9:04 PM"]];
+function shell(t){return `<div class="light"><div class="bar"><button class="back" onclick="home()">‹</button><div class="title">${t}</div></div>`}
+function home(){S.innerHTML=`<div class="home"><div class="hero"><h1>CaseFile</h1><p>CASE 01 · THE BLUE ENVELOPE</p></div><div class="case"><b>Someone left their phone behind.</b><p>Explore the fictional phone. Find contradictions, collect clues, and solve the case.</p></div><div class="apps">${apps.map(a=>`<button class="app" onclick="app('${a[0]}')"><div class="ico">${a[1]}</div>${a[2]}</button>`).join("")}</div></div>`}
+function app(x){
+if(x==="messages")S.innerHTML=shell("Messages")+msgs.map((m,i)=>`<div class="row click" onclick="message(${i})"><b>${m[0]}</b><div>${m[1]}</div><div class="muted">${m[2]}</div></div>`).join("");
+if(x==="notes")S.innerHTML=shell("Notes")+`<div class="row click" onclick="note()">📌 <b>DO NOT FORGET</b><div class="muted">Tap to read</div></div><div class="row">GROCERY LIST<div class="muted">Milk · Strawberries · Notebook</div></div>`;
+if(x==="photos")S.innerHTML=shell("Photos")+`<div class="detail"><div class="photo">🌅</div><h3>Last photo</h3><p>Taken at 8:27 PM — lake dock.</p><hr><div class="photo">📅</div><h3>Screenshot</h3><p>Calendar reminder: 8:30 PM — “Meet me alone.”</p></div>`;
+if(x==="calendar")S.innerHTML=shell("Calendar")+`<div class="detail"><h2>Tonight</h2><p><b>8:30 PM</b> — Meet me alone.</p><p><b>9:00 PM</b> — Original meeting time.</p><p class="muted">The time was changed.</p></div>`;
+if(x==="contacts")S.innerHTML=shell("Contacts")+["Maya · Best friend","Noah · Neighbor","Avery · Classmate"].map(v=>`<div class="row"><b>${v.split(" · ")[0]}</b><div class="muted">${v.split(" · ")[1]}</div></div>`).join("");
+if(x==="mail")S.innerHTML=shell("Mail")+`<div class="detail"><h3>Locker 214</h3><p>From: Avery</p><p>“I left the notebook where you asked. But I'm not touching the blue envelope.”</p></div>`;
+if(x==="social")S.innerHTML=shell("Social")+`<div class="detail"><b>Maya · 8:18 PM</b><p>Some nights are better kept quiet.</p><hr><b>Noah · 8:22 PM</b><p>Going home early tonight.</p></div>`;
+if(x==="detective")detective();
+}
+function message(i){let m=msgs[i];S.innerHTML=shell("Message")+`<div class="detail"><div class="bubble ${i===1||i===4?"blue":""}"><b>${m[0]}</b><br>${m[1]}<div class="muted">${m[2]}</div></div><p class="muted">Remember the name and time.</p></div>`}
+function note(){S.innerHTML=shell("Note")+`<div class="detail"><h2>DO NOT FORGET</h2><p>Blue envelope → locker 214<br>Meeting moved from 9:00 to 8:30.<br>Ask Noah why he said she went home.</p></div>`}
+function detective(){S.innerHTML=shell("Detective Mode")+`<div class="detail"><h2>Close the case</h2><p>What time was the meeting moved to?</p><select id="a" class="select"><option>Choose...</option><option>7:40 PM</option><option>8:30 PM</option><option>9:00 PM</option></select><p>Where is the blue envelope connected to?</p><select id="b" class="select"><option>Choose...</option><option>Locker 214</option><option>Lake dock</option><option>Grocery store</option></select><p>Who said she went home?</p><select id="c" class="select"><option>Choose...</option><option>Avery</option><option>Noah</option><option>Maya</option></select><button class="btn" onclick="solve()">SUBMIT CASE</button><p id="out" class="result"></p></div>`}
+function solve(){let n=(a.value==="8:30 PM")+(b.value==="Locker 214")+(c.value==="Noah");out.className="result "+(n===3?"good":"bad");out.textContent=n===3?"CASE SOLVED! 3/3 🔎":"Not quite — "+n+"/3. Explore the phone and try again."}
+function tick(){time.textContent=new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}setInterval(tick,1000);tick();home();
+</script></body></html>
